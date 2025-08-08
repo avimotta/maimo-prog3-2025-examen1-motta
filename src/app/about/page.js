@@ -19,7 +19,7 @@ export default function page() {
             width={500}
             height={750}
           />
-          <p>hola! soy avi y como esto no es el mensaje del commit puedo pedir que tengas piedad, lean!!! broma. una de mis cualidades es que soy graciosa, ah re poco humilde. y otra es que amo cantar, actuar y todo lo artístico pero también me gusta programar (cuando me salen las cosas). ojalá se vea esto porque ahora me quedé en blanco y no me acuerdo cómo usar el Link, ayuda.</p>
+          <p>hola! soy avi y como esto no es el mensaje del commit puedo pedir que tengas piedad, lean!!! broma. una de mis cualidades es que soy graciosa, ah re poco humilde. y otra es que amo cantar, actuar y todo lo artístico pero también me gusta programar (cuando me salen las cosas). ojalá se vea esto porque ahora me tira error, ayuda.</p>
         </div>
       </div>
     </div>

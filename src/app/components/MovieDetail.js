@@ -14,51 +14,52 @@ export default function MovieDetail({ id }) {
 
   useEffect(() => {
     const fetchMovieDetail = async () => {
-      setLoading(true)
+      setLoading(true);
       try {
-        const response = axios.get(`${API_URL}/${id}`)
-        setMovieDetail(response.data.results)
-        setLoading(false)
+        const response = await axios.get(API_URL);
+        setMovieDetail(response.data);
+        setLoading(false);
       } catch {
         setError(true);
-        setLoading(false)
+        setLoading(false);
       }
     };
-   fetchMovieDetail()
-  }, [id]);
-  return (
-    <>
-      {loading && <p>Loading...</p>}
-      {!loading && (
-        <div className='grid'>
-          <div className='col_6  flex justify-center p-10'>
-            <div className='relative w-[500px] h-[500px]'>
-              <Image
-                src={`${API_URL}${id.backdrop_path}`}
-                fill={true}
-                alt={id.title}
-              />
-            </div>
-          </div>
-          <div className='col_6 flex flex-col justify-center p-10'>
-            <h1 className='text-2xl font-bold mb-8'>{id.title}</h1>
-            <p className='mb-10'>Overview</p>
-            {/* 3 Listado de generos */}
-            <ul className='generos mb-10'>
-             
-            </ul>
+    fetchMovieDetail();
+  }, []);
 
-            <div className='flex gap-5'>
-              <Link
-                className='bg-white rounded-xl p-2 w-[150px] text-black text-center hover:bg-opacity-50'
-                href='/'
-              >
-                Back
-              </Link>
-            </div>
-          </div>
+  return (
+    <div className='grid'>
+      <div className='col_6 flex justify-center p-10'>
+        <div className='relative w-[500px] h-[500px]'>
+          <h1>{movieDetail.title}</h1>
+          {movieDetail.backdrop_path && (
+            <Image
+              src={`https://image.tmdb.org/t/p/original/${movieDetail.backdrop_path}`}
+              fill={true}
+              alt={movieDetail.title}
+            />
+          )}
         </div>
-      )}
-    </>
+      </div>
+      
+      <div className='col_6 flex flex-col justify-center p-10'>
+        <h1 className='text-2xl font-bold mb-8'>{movieDetail.title}</h1>
+        <p className='mb-10'>{movieDetail.overview}</p>
+      
+        <ul className="generos mb-10">
+          {movieDetail.genres?.map((genero) => (
+            <li key={genero.id}>{genero.name}</li>
+          ))}
+        </ul>
+
+        <div className='flex gap-5'>
+          <Link
+            href='/'
+          >
+            Back
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
