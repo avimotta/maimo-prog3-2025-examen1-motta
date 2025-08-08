@@ -4,17 +4,17 @@ export default function Card({movie}) {
   return (
        <div
         key={movie.id}
-        className='col_3 flex flex-col justify-center items-center gap-3 bg-white p-4 rounded-lg text-black'
+        className='col_3 flex flex-col justify-center items-center gap-3 bg-fuchsia-900 p-4 rounded-lg text-white'
       >
         <Image
-          src={`https://image.tmdb.org/t/p/original/`}
+          src={`https://image.tmdb.org/t/p/original/${movie.poster_path}`}
           width={500}
           height={200}
-          alt={''}
+          alt={movie.title}
           className='rounded-lg'
         />
-        <h2>titulo</h2>
-        <Link href={``}>Ver detalle</Link>
+        <h2>{movie.title}</h2>
+        <Link href={`/movie/${movie.id}`}>Ver detalle</Link>
       </div>
   )
 }

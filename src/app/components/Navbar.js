@@ -4,7 +4,7 @@ import Logo from '@/app/components/Logo';
 
 export default function Navbar() {
   return (
-    <div className='flex justify-between items-center py-8 px-10 h-12 bg-orange-500'>
+    <div className='flex justify-between items-center py-8 px-10 h-12 bg-fuchsia-300 text-black'>
       <div className='logo'>
         <h1><Logo /></h1>
       </div>
@@ -14,7 +14,7 @@ export default function Navbar() {
             <Link href='/'>Home</Link>
           </li>
           <li>
-            About
+            <Link href='/about'>about</Link> 
           </li>
         </ul>
       </nav>

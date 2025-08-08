@@ -8,15 +8,23 @@ import Link from 'next/link';
 export default function MovieDetail({ id }) {
   const [movieDetail, setMovieDetail] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  const API_URL = ``;
+  const API_URL = `https://api.themoviedb.org/3/movie/${id}?api_key=eb7e3fd7272143562cec959061b5eb32`;
 
   useEffect(() => {
     const fetchMovieDetail = async () => {
-      // 1B. Completar esta función
-      
+      setLoading(true)
+      try {
+        const response = axios.get(`${API_URL}/${id}`)
+        setMovieDetail(response.data.results)
+        setLoading(false)
+      } catch {
+        setError(true);
+        setLoading(false)
+      }
     };
-   
+   fetchMovieDetail()
   }, [id]);
   return (
     <>
@@ -26,14 +34,14 @@ export default function MovieDetail({ id }) {
           <div className='col_6  flex justify-center p-10'>
             <div className='relative w-[500px] h-[500px]'>
               <Image
-                src={`https://image.tmdb.org/t/p/original/`}
+                src={`${API_URL}${id.backdrop_path}`}
                 fill={true}
-                alt={''}
+                alt={id.title}
               />
             </div>
           </div>
           <div className='col_6 flex flex-col justify-center p-10'>
-            <h1 className='text-2xl font-bold mb-8'>Title</h1>
+            <h1 className='text-2xl font-bold mb-8'>{id.title}</h1>
             <p className='mb-10'>Overview</p>
             {/* 3 Listado de generos */}
             <ul className='generos mb-10'>
